@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ app_name }}</title>
+  <meta name="description" content="A production-ready AI voice assistant." />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============================== Sidebar ============================== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="icon" id="logo-icon"></span>
+        <span class="brand-name">{{ app_name }}</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-item active" data-view="chat" type="button">
+          <span class="icon" data-icon="mic"></span> Voice Chat
+        </button>
+        <button class="nav-item" data-view="history" type="button">
+          <span class="icon" data-icon="history"></span> History
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <span class="icon" data-icon="settings"></span> Settings
+        </button>
+        <button class="nav-item" data-view="mictest" type="button">
+          <span class="icon" data-icon="waveform"></span> Microphone Test
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Checking connection…</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <span class="icon" data-icon="moon"></span>
+          <span id="theme-toggle-label">Dark mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- =============================== Main =============================== -->
+    <main class="main">
+      <!-- ---------- Voice Chat ---------- -->
+      <section class="view active" id="view-chat">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Voice Chat</h1>
+            <p class="view-subtitle">Speak or type — Nova replies in text and voice.</p>
+          </div>
+          <button class="secondary-button" id="new-conversation-btn" type="button">
+            <span class="icon" data-icon="plus"></span> New conversation
+          </button>
+        </div>
+
+        <div class="chat-layout">
+          <div class="chat-panel">
+            <div class="chat-messages" id="chat-messages">
+              <div class="empty-state" id="chat-empty-state">
+                <span class="icon" data-icon="waveform"></span>
+                <p>Tap the mic and say something, or type a message below to start talking with Nova.</p>
+              </div>
+            </div>
+            <form class="composer" id="composer-form">
+              <button class="mic-button" id="mic-button" type="button" title="Record voice message" aria-label="Record voice message">
+                <span class="icon" data-icon="mic"></span>
+              </button>
+              <textarea class="composer-input" id="composer-input" rows="1" placeholder="Type a message…"></textarea>
+              <button class="send-button" id="send-button" type="submit" title="Send" aria-label="Send message">
+                <span class="icon" data-icon="send"></span>
+              </button>
+            </form>
+          </div>
+
+          <div class="waveform-card">
+            <h3>Live signal</h3>
+            <div class="signal-bars" id="chat-signal-bars"></div>
+            <p class="transcript-preview" id="chat-transcript-preview">Idle</p>
+
+            <div class="voice-select">
+              <label for="chat-voice-select">Assistant voice</label>
+              <select id="chat-voice-select"></select>
+            </div>
+
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-muted);">
+              <input type="checkbox" id="autoplay-toggle" checked style="width:auto;" />
+              Speak replies aloud
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- History ---------- -->
+      <section class="view" id="view-history">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">History</h1>
+            <p class="view-subtitle">Every conversation is saved locally in SQLite.</p>
+          </div>
+        </div>
+        <div class="history-list" id="history-list">
+          <p class="view-subtitle">Loading conversations…</p>
+        </div>
+      </section>
+
+      <!-- ---------- Settings ---------- -->
+      <section class="view" id="view-settings">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Settings</h1>
+            <p class="view-subtitle">Tune how Nova sounds and behaves.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>Voice</h3>
+            <p class="hint">Choose the text-to-speech voice used for spoken replies.</p>
+            <select id="settings-voice-select"></select>
+          </div>
+
+          <div class="settings-card">
+            <h3>System prompt</h3>
+            <p class="hint">Shapes Nova's personality and reply style.</p>
+            <textarea id="settings-system-prompt" rows="5"></textarea>
+          </div>
+
+          <div class="settings-card">
+            <h3>Save changes</h3>
+            <p class="hint">Applies immediately to new replies — no restart needed.</p>
+            <button class="primary-button" id="settings-save-btn" type="button">Save settings</button>
+            <p class="save-confirmation" id="settings-save-confirmation"></p>
+          </div>
+
+          <div class="settings-card">
+            <h3>About</h3>
+            <p class="hint">
+              Model: <span id="settings-model-name" style="font-family: var(--font-mono);"></span><br />
+              Storage: local SQLite database<br />
+              API: OpenAI Responses API
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Microphone Test ---------- -->
+      <section class="view" id="view-mictest">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Microphone Test</h1>
+            <p class="view-subtitle">Confirm your microphone works before your first voice chat.</p>
+          </div>
+        </div>
+
+        <div class="mic-test-layout">
+          <div class="mic-test-card">
+            <div class="signal-bars" id="mictest-signal-bars" style="height:120px;"></div>
+            <div class="mic-test-controls">
+              <button class="primary-button" id="mictest-record-btn" type="button">Start test recording</button>
+              <button class="secondary-button" id="mictest-transcribe-btn" type="button" disabled>Transcribe recording</button>
+            </div>
+            <audio id="mictest-player" controls style="display:none;"></audio>
+            <p class="transcript-preview" id="mictest-transcript" style="margin-top:14px;"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/audio-recorder.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

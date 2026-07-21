@@ -1,0 +1,51 @@
+# --- Environments --------------------------------------------------------
+.env
+.venv/
+venv/
+env/
+ENV/
+
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# --- Database / runtime data ---------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Logs -------------------------------------------------------------------
+*.log
+logs/
+
+# --- Generated / temporary audio -----------------------------------------
+*.mp3
+*.wav
+*.webm
+*.m4a
+*.ogg
+tmp/
+temp/
+
+# --- Editors / OS ----------------------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Node (if any front-end tooling is added later) -----------------------
+node_modules/
