@@ -8,7 +8,7 @@ All runtime configuration is loaded from environment variables (optionally via a
 truth for configuration values used across the application layers (services,
 repository, API routes).
 
-No other module should call `os.getenv` directly — everything should flow through
+No other module should call `os.getenv` directly - everything should flow through
 the `Settings` object exposed here as `settings`.
 """
 
@@ -64,7 +64,7 @@ class Settings(BaseSettings):
     system_prompt: str = (
         "You are Nova, a helpful, concise voice assistant. "
         "The user is speaking to you, so keep replies short, natural, and "
-        "conversational — suitable for being read aloud. Avoid long lists or "
+        "conversational - suitable for being read aloud. Avoid long lists or "
         "markdown formatting unless the user explicitly asks for written detail."
     )
     max_history_messages: int = Field(

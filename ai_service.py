@@ -3,8 +3,8 @@ ai_service.py
 =============
 Wraps the OpenAI Responses API for two capabilities:
 
-1. `stream_reply`   — natural-language, streamed conversational replies.
-2. `classify_intent` — structured-output intent classification (demonstrates
+1. `stream_reply`   - natural-language, streamed conversational replies.
+2. `classify_intent` - structured-output intent classification (demonstrates
                         the Responses API's schema-constrained JSON output).
 
 This is the only module that imports the `openai` package directly. Every other
@@ -49,9 +49,7 @@ class AIService:
         return self._client
 
     @staticmethod
-    def _to_responses_input(
-        history: list[Message], system_prompt: str
-    ) -> list[dict[str, str]]:
+    def _to_responses_input(history: list[Message], system_prompt: str) -> list[dict[str, str]]:
         """Convert stored messages into the Responses API `input` format."""
         items: list[dict[str, str]] = [{"role": "system", "content": system_prompt}]
         for message in history:
@@ -98,7 +96,7 @@ class AIService:
         system_prompt: str | None = None,
         model: str | None = None,
     ) -> str:
-        """Non-streaming convenience wrapper — returns the full reply as one string."""
+        """Non-streaming convenience wrapper - returns the full reply as one string."""
         chunks: list[str] = []
         async for chunk in self.stream_reply(history, system_prompt, model):
             chunks.append(chunk)

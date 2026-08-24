@@ -8,7 +8,7 @@
  *  - SignalVisualizer: renders the "live signal" bar visualization (the
  *    dashboard's signature element) driven by a Web Audio AnalyserNode.
  *
- * No audio is ever written to disk in the browser — recordings live in
+ * No audio is ever written to disk in the browser - recordings live in
  * memory only for the duration of one request.
  */
 
@@ -25,7 +25,7 @@ class AudioRecorder {
 
   async requestStream() {
     if (!this.isSupported) {
-      throw new Error('This browser does not support microphone recording.');
+      throw new Error("This browser does not support microphone recording.");
     }
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     return this.stream;
@@ -34,14 +34,14 @@ class AudioRecorder {
   async start() {
     const stream = await this.requestStream();
     this.chunks = [];
-    const mimeType = MediaRecorder.isTypeSupported('audio/webm')
-      ? 'audio/webm'
-      : '';
+    const mimeType = MediaRecorder.isTypeSupported("audio/webm")
+      ? "audio/webm"
+      : "";
     this.mediaRecorder = mimeType
       ? new MediaRecorder(stream, { mimeType })
       : new MediaRecorder(stream);
 
-    this.mediaRecorder.addEventListener('dataavailable', (event) => {
+    this.mediaRecorder.addEventListener("dataavailable", (event) => {
       if (event.data && event.data.size > 0) {
         this.chunks.push(event.data);
       }
@@ -54,17 +54,19 @@ class AudioRecorder {
   stop() {
     return new Promise((resolve, reject) => {
       if (!this.mediaRecorder) {
-        reject(new Error('Recording was never started.'));
+        reject(new Error("Recording was never started."));
         return;
       }
       this.mediaRecorder.addEventListener(
-        'stop',
+        "stop",
         () => {
-          const blob = new Blob(this.chunks, { type: this.mediaRecorder.mimeType || 'audio/webm' });
+          const blob = new Blob(this.chunks, {
+            type: this.mediaRecorder.mimeType || "audio/webm",
+          });
           this._releaseStream();
           resolve(blob);
         },
-        { once: true }
+        { once: true },
       );
       this.mediaRecorder.stop();
     });
@@ -95,9 +97,9 @@ class SignalVisualizer {
   }
 
   _buildBars() {
-    this.container.innerHTML = '';
+    this.container.innerHTML = "";
     for (let i = 0; i < this.barCount; i += 1) {
-      const bar = document.createElement('span');
+      const bar = document.createElement("span");
       this.container.appendChild(bar);
       this.bars.push(bar);
     }
@@ -105,19 +107,21 @@ class SignalVisualizer {
 
   /** Attach to a live MediaStream (microphone) and start animating. */
   attachStream(stream) {
-    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    this.audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
     this.analyser = this.audioContext.createAnalyser();
     this.analyser.fftSize = 64;
     this.source = this.audioContext.createMediaStreamSource(stream);
     this.source.connect(this.analyser);
-    this.container.classList.add('active');
+    this.container.classList.add("active");
     this._loop();
   }
 
   /** Idle "breathing" animation used while the assistant is speaking/thinking. */
-  startAmbient(mode = 'assistant') {
-    this.container.classList.toggle('assistant-active', mode === 'assistant');
-    this.container.classList.toggle('active', mode === 'user');
+  startAmbient(mode = "assistant") {
+    this.container.classList.toggle("assistant-active", mode === "assistant");
+    this.container.classList.toggle("active", mode === "user");
     let t = 0;
     const step = () => {
       t += 0.12;
@@ -155,9 +159,9 @@ class SignalVisualizer {
 
   stop() {
     this._cancelLoop();
-    this.container.classList.remove('active', 'assistant-active');
+    this.container.classList.remove("active", "assistant-active");
     this.bars.forEach((bar) => {
-      bar.style.height = '8px';
+      bar.style.height = "8px";
     });
     if (this.source) {
       this.source.disconnect();

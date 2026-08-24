@@ -3,9 +3,9 @@ setlocal EnableDelayedExpansion
 title Voice Assistant - Startup
 cd /d "%~dp0"
 
-echo ============================================================
-echo   Voice Assistant - Startup
-echo ============================================================
+echo =======================================================
+echo   Voice Assistant - Startup (Was made by Oleh Datsyk)
+echo =======================================================
 echo.
 
 rem --------------------------------------------------------------

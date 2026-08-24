@@ -5,7 +5,7 @@ Speech-to-text (STT) service.
 
 Sends recorded audio (captured in the browser via the MediaRecorder API) to
 OpenAI's audio transcription endpoint and returns plain text. No audio is ever
-written to disk — everything is handled in memory, which keeps the repository
+written to disk - everything is handled in memory, which keeps the repository
 and runtime footprint small and avoids leaking recordings.
 """
 
@@ -44,9 +44,7 @@ class SpeechToTextService:
             )
         return self._client
 
-    async def transcribe(
-        self, audio_bytes: bytes, filename: str = "recording.webm"
-    ) -> str:
+    async def transcribe(self, audio_bytes: bytes, filename: str = "recording.webm") -> str:
         """Transcribe raw audio bytes into text."""
         if not audio_bytes:
             raise SpeechToTextError("No audio data received.")

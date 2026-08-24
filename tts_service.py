@@ -4,7 +4,7 @@ tts_service.py
 Text-to-speech (TTS) service.
 
 Synthesizes spoken audio from text via OpenAI's audio speech endpoint and
-streams the resulting MP3 bytes straight back to the client — nothing is
+streams the resulting MP3 bytes straight back to the client - nothing is
 persisted to disk, so the repository never accumulates generated audio files.
 """
 
@@ -54,9 +54,7 @@ class TextToSpeechService:
             )
         return self._client
 
-    async def synthesize_stream(
-        self, text: str, voice: str | None = None
-    ) -> AsyncIterator[bytes]:
+    async def synthesize_stream(self, text: str, voice: str | None = None) -> AsyncIterator[bytes]:
         """Stream synthesized speech audio (MP3) for the given text."""
         if not text.strip():
             raise TextToSpeechError("No text supplied for speech synthesis.")

@@ -3,8 +3,8 @@ database.py
 ============
 SQLite persistence layer (infrastructure).
 
-Uses the Python standard library `sqlite3` module only — no ORM, no extra
-dependency — to keep the repository lightweight. Provides a small connection
+Uses the Python standard library `sqlite3` module only - no ORM, no extra
+dependency - to keep the repository lightweight. Provides a small connection
 helper plus schema initialization. All access is synchronous; the API layer
 offloads calls to a threadpool via `fastapi.concurrency.run_in_threadpool` so
 the event loop is never blocked.

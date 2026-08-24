@@ -3,7 +3,7 @@ conversation_service.py
 ========================
 Application layer: orchestrates conversation memory + AI replies.
 
-This is where "business logic" lives — it knows about conversations and
+This is where "business logic" lives - it knows about conversations and
 messages (via the repository) and about generating replies (via the AI
 service), but neither the repository nor the AI service know about each
 other. FastAPI routes stay thin and only call into this service.
@@ -53,9 +53,7 @@ class ConversationService:
             return
         title = first_message.strip().splitlines()[0][:60]
         if title:
-            await run_in_threadpool(
-                self._repo.rename_conversation, conversation.id, title
-            )
+            await run_in_threadpool(self._repo.rename_conversation, conversation.id, title)
 
     async def stream_chat(
         self, message: str, conversation_id: str | None
@@ -64,17 +62,15 @@ class ConversationService:
         Handle one turn of conversation end-to-end.
 
         Yields `(event_type, payload)` tuples:
-          - ("conversation", conversation_id)  — once, first
-          - ("delta", text_chunk)              — many times
-          - ("done", full_reply_text)          — once, last
+          - ("conversation", conversation_id)  - once, first
+          - ("delta", text_chunk)              - many times
+          - ("done", full_reply_text)          - once, last
         Persists both the user message and the final assistant reply.
         """
         conversation = await self._get_or_create(conversation_id)
         yield "conversation", conversation.id
 
-        await run_in_threadpool(
-            self._repo.add_message, conversation.id, MessageRole.USER, message
-        )
+        await run_in_threadpool(self._repo.add_message, conversation.id, MessageRole.USER, message)
         await self._maybe_autotitle(conversation, message)
 
         history = await run_in_threadpool(
