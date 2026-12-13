@@ -1,5 +1,9 @@
 # Voice Assistant
 
+> **Live demo:** [voice-assistant-pe92.onrender.com](https://voice-assistant-pe92.onrender.com) · **Repository:** [OlehDatsyk/voice-assistant](https://github.com/OlehDatsyk/voice-assistant)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 A production-ready AI voice assistant: speak or type to it, it reasons with an
 LLM over the **OpenAI Responses API**, remembers the conversation, streams its
 reply back in real time, and speaks the answer aloud.
