@@ -219,12 +219,27 @@ async def speak(payload: SpeechRequest) -> StreamingResponse:
     if voice not in VALID_VOICES:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"Unknown voice '{voice}'.")
 
+    # Pull the first chunk before the response starts: a missing or rejected
+    # key, or an OpenAI outage, fails here, while a 502 with a `detail` can
+    # still be sent (the frontend shows it). Once audio is flowing, the
+    # status line is gone and a later error can only end the stream.
+    chunks = tts_service.synthesize_stream(payload.text, voice)
+    try:
+        first_chunk = await anext(chunks)
+    except StopAsyncIteration:
+        first_chunk = b""
+    except TextToSpeechError as exc:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
+
     async def audio_stream() -> AsyncIterator[bytes]:
         try:
-            async for chunk in tts_service.synthesize_stream(payload.text, voice):
+            yield first_chunk
+            async for chunk in chunks:
                 yield chunk
         except TextToSpeechError as exc:
             logger.error("TTS streaming error: %s", exc)
+        finally:
+            await chunks.aclose()
 
     return StreamingResponse(audio_stream(), media_type="audio/mpeg")
 
