@@ -1,8 +1,8 @@
 # --- Web framework -----------------------------------------------------
-fastapi==0.115.6
+fastapi==0.168.5
 uvicorn[standard]==0.34.0
-python-multipart==0.0.20
-jinja2==3.1.5
+python-multipart==0.0.37
+jinja2==3.1.6
 
 # --- Data validation & settings -----------------------------------------
 pydantic==2.10.5
@@ -12,4 +12,4 @@ pydantic-settings==2.7.1
 openai==2.46.0
 
 # --- Environment variables ----------------------------------------------
-python-dotenv==1.0.1
+python-dotenv==1.2.4
