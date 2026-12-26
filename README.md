@@ -339,6 +339,9 @@ require a live OpenAI API key. Endpoints that call OpenAI are intentionally
 excluded from the default test run to keep `pytest` runnable without an API
 key or network access.
 
+GitHub Actions runs `ruff check .` and the tests on every push to `main` and
+every pull request.
+
 ---
 
 ## Troubleshooting
